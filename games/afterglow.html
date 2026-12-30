@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d0d">
+<meta name="description" content="Afterglow is a small, original browser game by Sam Builds: connect a wandering light path, then match a hidden constellation.">
+<meta property="og:title" content="Afterglow — Sam Builds Playroom"><meta property="og:description" content="Two quiet little games. A few moments of focus."><meta property="og:type" content="website">
+<title>Afterglow — A Little Playroom by Sam Builds</title><link rel="icon" href="../assets/sam-mark.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0b0d0d;--panel:#141715;--panel2:#1a1d1b;--ink:#f2eee6;--muted:#a7a397;--line:rgba(240,232,216,.14);--gold:#d5b980;--mint:#9cc8bb;--serif:"Iowan Old Style","Palatino Linotype",Baskerville,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 3%,rgba(150,123,72,.14),transparent 35%),var(--bg);color:var(--ink);font:14px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.shell{width:min(1060px,calc(100% - 36px));margin:auto}
+header{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:10px;letter-spacing:.18em;font-weight:750}.brand img{width:34px;height:34px}
+.back{font-size:11px;color:#c3beb3;letter-spacing:.06em}.back:hover{color:var(--gold)}
+.intro{padding:46px 0 30px;max-width:720px}.eyebrow{color:var(--gold);font-size:9px;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
+h1{font:400 clamp(42px,7vw,68px)/.98 var(--serif);letter-spacing:-.045em;margin:12px 0 15px}h1 em{font-weight:400;color:var(--gold)}
+.intro p{max-width:640px;color:#bcb7ac;margin:0;font-size:14px}
+.playroom{border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,26,23,.95),rgba(15,17,16,.95));padding:22px}
+.modebar{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.mode{border:1px solid var(--line);background:transparent;color:#c4bfb4;padding:10px 14px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.mode[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#11130f}
+.game-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 4px 17px;border-bottom:1px solid var(--line)}
+.game-head h2{font:400 28px/1.1 var(--serif);margin:3px 0 0}.game-head p{color:var(--muted);font-size:11px;margin:0}
+.metrics{display:flex;gap:16px}.metric{text-align:right}.metric span{display:block;color:#88877e;font-size:8px;letter-spacing:.15em;text-transform:uppercase}.metric strong{font:400 18px var(--serif);color:var(--ink)}
+.play-area{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:26px;align-items:center;padding:24px 0 0}
+.board-wrap{display:grid;place-items:center;min-height:380px;background:radial-gradient(ellipse at center,rgba(213,185,128,.06),transparent 60%)}
+.board{display:grid;grid-template-columns:repeat(var(--size),minmax(0,1fr));width:min(100%,420px);aspect-ratio:1;gap:7px}
+.tile{position:relative;border:1px solid rgba(240,232,216,.1);background:#121513;color:var(--gold);padding:0;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .22s ease}
+.tile:hover{background:#1e211d;border-color:rgba(213,185,128,.44)}.tile:active{transform:scale(.96)}
+.tile svg{width:74%;height:74%;overflow:visible}.tile .trace{stroke:currentColor;stroke-width:4;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 5px currentColor)}
+.tile .hub{fill:currentColor;opacity:.9}
+.tile.endpoint{color:#f0dba8;border-color:rgba(213,185,128,.46);background:rgba(213,185,128,.08)}
+.tile.endpoint::after{content:attr(data-label);position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.13em;color:#c9b985}
+.tile.connected{background:rgba(156,200,187,.12);border-color:rgba(156,200,187,.42);color:var(--mint)}
+.side{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:15px}
+.side h3{font:400 22px var(--serif);margin:0}.side p{font-size:11px;color:var(--muted);margin:0}
+.rule{height:1px;background:var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:3px}
+.action{border:1px solid var(--gold);background:var(--gold);color:#11130f;padding:10px 13px;cursor:pointer;font-size:9px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.action:hover{filter:brightness(1.08)}
+.notice{min-height:20px;color:var(--mint);font-size:11px;margin:0}
+.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,420px)}
+.memory-card{aspect-ratio:1;border:1px solid rgba(240,232,216,.12);background:#151815;color:var(--gold);cursor:pointer;font:400 clamp(20px,4vw,38px) var(--serif);transition:transform .2s,background .2s,border-color .2s}
+.memory-card:hover{transform:translateY(-2px);border-color:rgba(213,185,128,.5)}
+.memory-card[aria-pressed="true"],.memory-card.matched{background:rgba(213,185,128,.1);border-color:rgba(213,185,128,.48)}
+.memory-card.matched{color:var(--mint)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:38px 0 44px}
+.how h2{font:400 27px var(--serif);margin:0 0 10px}.how p{color:var(--muted);font-size:11px;margin:0}
+.note{border-left:2px solid var(--gold);padding-left:17px}
+footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:18px 0 25px;color:#89877e;font-size:9px}
+[hidden]{display:none!important}
+@media(max-width:680px){.playroom{padding:14px}.game-head{align-items:flex-start;flex-direction:column}.metrics{align-self:stretch;justify-content:flex-start}.metric{text-align:left}.play-area{grid-template-columns:1fr;gap:17px;padding-top:16px}.board-wrap{min-height:0;padding:10px 0}.board{width:min(100%,390px);gap:5px}.side{gap:9px}.side p{max-width:560px}.how{grid-template-columns:1fr;gap:20px}.actions{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="../index.html"><img src="../assets/sam-mark.svg" alt="">SAM BUILDS / PLAYROOM</a><a class="back" href="../index.html#work">← Back to the portfolio</a></header>
+<main>
+<section class="intro"><div class="eyebrow">An original browser game experiment</div><h1>Afterglow <em>playroom.</em></h1><p>Two small games for a quiet reset: connect a wandering light through the grid, then find the pairs hiding in a field of stars. No accounts, downloads or tracking.</p></section>
+<section class="playroom" aria-label="Afterglow mini games">
+<div class="modebar" role="group" aria-label="Choose a game"><button class="mode" id="relay-mode" type="button" aria-pressed="true">01 · Lumen Relay</button><button class="mode" id="memory-mode" type="button" aria-pressed="false">02 · Star Memory</button></div>
+<section id="relay-panel" aria-labelledby="relay-title">
+<div class="game-head"><div><div class="eyebrow">Rotate the pieces</div><h2 id="relay-title">Lumen Relay</h2></div><div class="metrics"><div class="metric"><span>Moves</span><strong id="relay-moves">0</strong></div><div class="metric"><span>Time</span><strong id="relay-time">00:00</strong></div></div></div>
+<div class="play-area"><div class="board-wrap"><div id="relay-board" class="board" role="group" aria-label="Lumen Relay tile grid"></div></div>
+<aside class="side"><h3>Connect the light.</h3><p>Tap a tile to turn it clockwise. Make a continuous path from the entrance to the exit.</p><div class="rule"></div><p><strong>How to play</strong><br>Follow the gold lines. A connection counts when both neighboring tiles face each other.</p><p class="notice" id="relay-notice" aria-live="polite">Find a way through the grid.</p><div class="actions"><button class="action" id="new-relay" type="button">New puzzle ↻</button><button class="action secondary" id="relay-size" type="button">Grid: 5 × 5</button></div></aside></div>
+</section>
+<section id="memory-panel" aria-labelledby="memory-title" hidden>
+<div class="game-head"><div><div class="eyebrow">Remember the light</div><h2 id="memory-title">Star Memory</h2></div><div class="metrics"><div class="metric"><span>Moves</span><strong id="memory-moves">0</strong></div><div class="metric"><span>Pairs</span><strong id="memory-pairs">0 / 8</strong></div><div class="metric"><span>Time</span><strong id="memory-time">00:00</strong></div></div></div>
+<div class="play-area"><div class="board-wrap"><div id="memory-board" class="memory-board" role="group" aria-label="Star Memory cards"></div></div>
+<aside class="side"><h3>Find the constellations.</h3><p>Turn over two cards at a time. Find all eight matching pairs in as few moves as you can.</p><div class="rule"></div><p>Cards stay open when they match. Start a fresh board whenever you like.</p><p class="notice" id="memory-notice" aria-live="polite">A new constellation is waiting.</p><div class="actions"><button class="action" id="new-memory" type="button">New round ↻</button></div></aside></div>
+</section>
+</section>
+<section class="how"><div><div class="eyebrow">Small games, made with care</div><h2>Built for the browser.</h2><p>Play with mouse, touch, Enter or Space. The layouts adapt to small screens and reduced-motion preferences.</p></div><div class="note"><div class="eyebrow">Project note</div><p>Afterglow is a self-initiated portfolio project. It saves no personal data; game progress stays in this browser session.</p></div></section>
+</main>
+<footer><span>Afterglow · A Sam Builds experiment</span><a href="https://github.com/Sam-Dev-studio/Sambuilds">Source code ↗</a></footer>
+</div>
+<script>
+const dirs=[{name:"N",dx:0,dy:-1,op:2},{name:"E",dx:1,dy:0,op:3},{name:"S",dx:0,dy:1,op:0},{name:"W",dx:-1,dy:0,op:1}];
+const rotate=arr=>arr.map(d=>(d+1)%4);
+let size=5, tiles=[], relayMoves=0, relayStarted=Date.now(), relayTimer=null, relayDone=false;
+const board=document.getElementById("relay-board"), relayNotice=document.getElementById("relay-notice");
+function shuffled(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeSolution(n){
+ const seen=new Set(["0,0"]), path=[[0,0]];
+ function walk(x,y){
+  if(x===n-1&&y===n-1)return true;
+  const next=shuffled(dirs.map(d=>[x+d.dx,y+d.dy]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n&&!seen.has(a+","+b)));
+  for(const [a,b] of next){seen.add(a+","+b);path.push([a,b]);if(walk(a,b))return true;path.pop();seen.delete(a+","+b)}
+  return false;
+ }
+ walk(0,0);return path;
+}
+function newRelay(){
+ relayDone=false;relayMoves=0;relayStarted=Date.now();document.getElementById("relay-moves").textContent="0";relayNotice.textContent="Find a way through the grid.";
+ const path=makeSolution(size), route=new Map();
+ path.forEach(([x,y],i)=>{const links=[];if(i>0){const [px,py]=path[i-1];links.push(dirs.findIndex(d=>x+d.dx===px&&y+d.dy===py))}if(i<path.length-1){const [nx,ny]=path[i+1];links.push(dirs.findIndex(d=>x+d.dx===nx&&y+d.dy===ny))}route.set(y*size+x,links)});
+ tiles=Array.from({length:size*size},(_,i)=>{
+  let links=route.get(i);
+  if(!links){const patterns=[[0,2],[1,3],[0,1],[1,2],[2,3],[3,0],[0,1,2,3]];links=patterns[Math.floor(Math.random()*patterns.length)].slice()}
+  const turns=Math.floor(Math.random()*4);for(let k=0;k<turns;k++)links=rotate(links);
+  return {links,turns};
+ });
+ if(isConnected()){tiles[0].links=rotate(tiles[0].links);tiles[0].turns=(tiles[0].turns+1)%4}
+ renderRelay();if(relayTimer)clearInterval(relayTimer);relayTimer=setInterval(()=>{if(!relayDone)document.getElementById("relay-time").textContent=formatTime(Date.now()-relayStarted)},1000);document.getElementById("relay-time").textContent="00:00";
+}
+function isConnected(){
+ const queue=[0],seen=new Set([0]);
+ while(queue.length){const i=queue.shift();if(i===size*size-1)return true;const x=i%size,y=Math.floor(i/size);
+  for(const d of tiles[i].links){const nx=x+dirs[d].dx,ny=y+dirs[d].dy;if(nx<0||ny<0||nx>=size||ny>=size)continue;const ni=ny*size+nx;if(tiles[ni].links.includes(dirs[d].op)&&!seen.has(ni)){seen.add(ni);queue.push(ni)}}
+ }return false
+}
+function renderRelay(){
+ board.style.setProperty("--size",size);board.innerHTML="";
+ tiles.forEach((tile,i)=>{const x=i%size,y=Math.floor(i/size),b=document.createElement("button");b.type="button";b.className="tile"+((i===0||i===size*size-1)?" endpoint":"");b.dataset.label=i===0?"START":i===size*size-1?"EXIT":"";
+  const label=tile.links.map(d=>dirs[d].name).join(" and ");b.setAttribute("aria-label",(i===0?"Entrance tile, ":i===size*size-1?"Exit tile, ":"Tile row "+(y+1)+", column "+(x+1)+", ")+label+" connections. Rotate clockwise.");
+  const strokes=tile.links.map(d=>{const q=dirs[d];const ex=50+q.dx*42,ey=50+q.dy*42;return "M50 50 L"+ex+" "+ey}).join(" ");
+  b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path class="trace" d="'+strokes+'"/><circle class="hub" cx="50" cy="50" r="5"/></svg>';
+  b.addEventListener("click",()=>{if(relayDone)return;tile.links=rotate(tile.links);tile.turns=(tile.turns+1)%4;relayMoves++;document.getElementById("relay-moves").textContent=relayMoves;renderRelay();if(isConnected()){relayDone=true;relayNotice.textContent="Connected. The light made it through in "+relayMoves+" moves.";}});board.appendChild(b)
+ })
+}
+function formatTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+document.getElementById("new-relay").addEventListener("click",newRelay);
+document.getElementById("relay-size").addEventListener("click",e=>{size=size===5?6:size===6?7:5;e.currentTarget.textContent="Grid: "+size+" × "+size;newRelay()});
+
+const symbols=["✦","◌","◇","☾","✧","△","◈","○"];
+let cards=[],first=null,locked=false,matches=0,memoryMoves=0,memoryStarted=Date.now(),memoryTimer=null,memoryDone=false;
+function newMemory(){
+ cards=shuffled([...symbols,...symbols]).map((symbol,i)=>({symbol,id:i,open:false,matched:false}));first=null;locked=false;matches=0;memoryMoves=0;memoryDone=false;memoryStarted=Date.now();
+ document.getElementById("memory-moves").textContent="0";document.getElementById("memory-pairs").textContent="0 / 8";document.getElementById("memory-time").textContent="00:00";document.getElementById("memory-notice").textContent="A new constellation is waiting.";
+ renderMemory();if(memoryTimer)clearInterval(memoryTimer);memoryTimer=setInterval(()=>{if(!memoryDone)document.getElementById("memory-time").textContent=formatTime(Date.now()-memoryStarted)},1000)
+}
+function renderMemory(){
+ const grid=document.getElementById("memory-board");grid.innerHTML="";
+ cards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="memory-card"+(card.matched?" matched":"");b.setAttribute("aria-pressed",String(card.open||card.matched));b.setAttribute("aria-label",card.matched?"Matched card "+card.symbol:card.open?"Revealed card "+card.symbol:"Hidden card "+(i+1)+". Reveal.");b.textContent=card.open||card.matched?card.symbol:"·";b.disabled=card.matched;b.addEventListener("click",()=>flipCard(i));grid.appendChild(b)})
+}
+function flipCard(i){
+ if(locked||cards[i].open||cards[i].matched||memoryDone)return;cards[i].open=true;
+ if(first===null){first=i;renderMemory();return}
+ memoryMoves++;document.getElementById("memory-moves").textContent=memoryMoves;
+ if(cards[first].symbol===cards[i].symbol){cards[first].matched=true;cards[i].matched=true;first=null;matches++;document.getElementById("memory-pairs").textContent=matches+" / 8";document.getElementById("memory-notice").textContent="A pair found.";renderMemory();if(matches===8){memoryDone=true;document.getElementById("memory-notice").textContent="All constellations found in "+memoryMoves+" moves."}return}
+ locked=true;const old=first;first=null;renderMemory();setTimeout(()=>{cards[old].open=false;cards[i].open=false;locked=false;renderMemory()},720)
+}
+document.getElementById("new-memory").addEventListener("click",newMemory);
+document.getElementById("relay-mode").addEventListener("click",()=>{document.getElementById("relay-panel").hidden=false;document.getElementById("memory-panel").hidden=true;document.getElementById("relay-mode").setAttribute("aria-pressed","true");document.getElementById("memory-mode").setAttribute("aria-pressed","false")});
+document.getElementById("memory-mode").addEventListener("click",()=>{document.getElementById("relay-panel").hidden=true;document.getElementById("memory-panel").hidden=false;document.getElementById("relay-mode").setAttribute("aria-pressed","false");document.getElementById("memory-mode").setAttribute("aria-pressed","true");if(!memoryTimer)newMemory()});
+newRelay();
+</script>
+</body>
+</html>
