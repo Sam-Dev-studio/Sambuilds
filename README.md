@@ -6,7 +6,7 @@
 
 Thoughtful digital experiences, built with intention.
 
-[Explore the portfolio](index.html) · [View my GitHub](https://github.com/Sam-Dev-studio) · [Discuss a project](https://github.com/Sam-Dev-studio/Sambuilds/issues)
+[Explore the live portfolio](https://sam-dev-studio.github.io/Sambuilds/) · [View my GitHub](https://github.com/Sam-Dev-studio) · [Discuss a project](https://github.com/Sam-Dev-studio/Sambuilds/issues)
 
 </div>
 
@@ -18,11 +18,11 @@ Five self-initiated website concepts exploring distinct visual directions and re
 
 | Concept | Direction | Preview |
 | --- | --- | --- |
-| **Atelier Dental** | Healthcare | [View concept](sites/atelier-dental.html) |
-| **Solstice House** | Boutique hospitality | [View concept](sites/solstice-house.html) |
-| **Northline Legal** | Professional services | [View concept](sites/northline-legal.html) |
-| **Ember & Oak** | Food and dining | [View concept](sites/ember-and-oak.html) |
-| **Arcform Digital** | Technology | [View concept](sites/arcform-digital.html) |
+| **Atelier Dental** | Healthcare | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/atelier-dental.html) |
+| **Solstice House** | Boutique hospitality | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/solstice-house.html) |
+| **Northline Legal** | Professional services | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/northline-legal.html) |
+| **Ember & Oak** | Food and dining | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/ember-and-oak.html) |
+| **Arcform Digital** | Technology | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/arcform-digital.html) |
 
 These are portfolio concepts created to demonstrate design and front-end development. The businesses are fictional; the sites do not provide live booking, payment, or backend services.
 
