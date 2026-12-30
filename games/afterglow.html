@@ -112,7 +112,7 @@ function renderRelay(){
   const label=tile.links.map(d=>dirs[d].name).join(" and ");b.setAttribute("aria-label",(i===0?"Entrance tile, ":i===size*size-1?"Exit tile, ":"Tile row "+(y+1)+", column "+(x+1)+", ")+label+" connections. Rotate clockwise.");
   const strokes=tile.links.map(d=>{const q=dirs[d];const ex=50+q.dx*42,ey=50+q.dy*42;return "M50 50 L"+ex+" "+ey}).join(" ");
   b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path class="trace" d="'+strokes+'"/><circle class="hub" cx="50" cy="50" r="5"/></svg>';
-  b.addEventListener("click",()=>{if(relayDone)return;tile.links=rotate(tile.links);tile.turns=(tile.turns+1)%4;relayMoves++;document.getElementById("relay-moves").textContent=relayMoves;renderRelay();if(isConnected()){relayDone=true;relayNotice.textContent="Connected. The light made it through in "+relayMoves+" moves.";}});board.appendChild(b)
+  b.addEventListener("click",()=>{if(relayDone)return;tile.links=rotate(tile.links);tile.turns=(tile.turns+1)%4;relayMoves++;document.getElementById("relay-moves").textContent=relayMoves;renderRelay();board.children[i].focus();if(isConnected()){relayDone=true;relayNotice.textContent="Connected. The light made it through in "+relayMoves+" moves.";}});board.appendChild(b)
  })
 }
 function formatTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
@@ -126,16 +126,16 @@ function newMemory(){
  document.getElementById("memory-moves").textContent="0";document.getElementById("memory-pairs").textContent="0 / 8";document.getElementById("memory-time").textContent="00:00";document.getElementById("memory-notice").textContent="A new constellation is waiting.";
  renderMemory();if(memoryTimer)clearInterval(memoryTimer);memoryTimer=setInterval(()=>{if(!memoryDone)document.getElementById("memory-time").textContent=formatTime(Date.now()-memoryStarted)},1000)
 }
-function renderMemory(){
+function renderMemory(focusIndex=null){
  const grid=document.getElementById("memory-board");grid.innerHTML="";
- cards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="memory-card"+(card.matched?" matched":"");b.setAttribute("aria-pressed",String(card.open||card.matched));b.setAttribute("aria-label",card.matched?"Matched card "+card.symbol:card.open?"Revealed card "+card.symbol:"Hidden card "+(i+1)+". Reveal.");b.textContent=card.open||card.matched?card.symbol:"·";b.disabled=card.matched;b.addEventListener("click",()=>flipCard(i));grid.appendChild(b)})
+ cards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="memory-card"+(card.matched?" matched":"");b.setAttribute("aria-pressed",String(card.open||card.matched));b.setAttribute("aria-label",card.matched?"Matched card "+card.symbol:card.open?"Revealed card "+card.symbol:"Hidden card "+(i+1)+". Reveal.");b.textContent=card.open||card.matched?card.symbol:"·";b.disabled=card.matched;b.addEventListener("click",()=>flipCard(i));grid.appendChild(b)});if(focusIndex!==null&&grid.children[focusIndex])grid.children[focusIndex].focus()
 }
 function flipCard(i){
  if(locked||cards[i].open||cards[i].matched||memoryDone)return;cards[i].open=true;
- if(first===null){first=i;renderMemory();return}
+ if(first===null){first=i;renderMemory(i);return}
  memoryMoves++;document.getElementById("memory-moves").textContent=memoryMoves;
- if(cards[first].symbol===cards[i].symbol){cards[first].matched=true;cards[i].matched=true;first=null;matches++;document.getElementById("memory-pairs").textContent=matches+" / 8";document.getElementById("memory-notice").textContent="A pair found.";renderMemory();if(matches===8){memoryDone=true;document.getElementById("memory-notice").textContent="All constellations found in "+memoryMoves+" moves."}return}
- locked=true;const old=first;first=null;renderMemory();setTimeout(()=>{cards[old].open=false;cards[i].open=false;locked=false;renderMemory()},720)
+ if(cards[first].symbol===cards[i].symbol){cards[first].matched=true;cards[i].matched=true;first=null;matches++;document.getElementById("memory-pairs").textContent=matches+" / 8";document.getElementById("memory-notice").textContent="A pair found.";renderMemory(i);if(matches===8){memoryDone=true;document.getElementById("memory-notice").textContent="All constellations found in "+memoryMoves+" moves."}return}
+ locked=true;const old=first;first=null;renderMemory(i);setTimeout(()=>{cards[old].open=false;cards[i].open=false;locked=false;renderMemory(i)},720)
 }
 document.getElementById("new-memory").addEventListener("click",newMemory);
 document.getElementById("relay-mode").addEventListener("click",()=>{document.getElementById("relay-panel").hidden=false;document.getElementById("memory-panel").hidden=true;document.getElementById("relay-mode").setAttribute("aria-pressed","true");document.getElementById("memory-mode").setAttribute("aria-pressed","false")});
