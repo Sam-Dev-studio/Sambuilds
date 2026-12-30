@@ -14,7 +14,7 @@ Thoughtful digital experiences, built with intention.
 
 ## Selected work
 
-Five self-initiated website concepts exploring distinct visual directions and responsive front-end experiences.
+Five self-initiated website concepts and an original two-mode browser game, all built as responsive portfolio projects.
 
 | Concept | Direction | Preview |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Five self-initiated website concepts exploring distinct visual directions and re
 | **Northline Legal** | Professional services | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/northline-legal.html) |
 | **Ember & Oak** | Food and dining | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/ember-and-oak.html) |
 | **Arcform Digital** | Technology | [View concept](https://sam-dev-studio.github.io/Sambuilds/sites/arcform-digital.html) |
+| **Afterglow** | Interactive | [Play two games](https://sam-dev-studio.github.io/Sambuilds/games/afterglow.html) |
 
 These are portfolio concepts created to demonstrate design and front-end development. The businesses are fictional; the sites do not provide live booking, payment, or backend services.
 
