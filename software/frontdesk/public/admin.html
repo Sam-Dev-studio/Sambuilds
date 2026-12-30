@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontdesk · Staff</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wide">
+  <p class="eyebrow">Frontdesk · Staff</p>
+  <h1>Upcoming <em>bookings.</em></h1>
+  <form id="login" class="panel">
+    <label>Admin token<input type="password" name="token" autocomplete="current-password" required></label>
+    <button>Show bookings</button>
+    <p id="notice" role="status"></p>
+  </form>
+  <div class="panel table"><table><thead><tr><th>Date</th><th>Time</th><th>Service</th><th>Name</th><th>Email</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p><a href="/">Back to booking</a></p>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

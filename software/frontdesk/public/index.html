@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontdesk · Book a visit</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Frontdesk · Demo booking system</p>
+  <h1>Book your <em>visit.</em></h1>
+  <p class="muted">Weekdays, up to 90 days ahead. This is a demo, so please don't enter real personal details.</p>
+  <form id="booking" class="panel">
+    <label>Service<select name="service" required></select></label>
+    <label>Date<input type="date" name="day" required></label>
+    <fieldset><legend>Time</legend><div id="slots" class="slots"><span class="muted">Pick a date first.</span></div></fieldset>
+    <label>Name<input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+    <button>Confirm booking</button>
+    <p id="notice" role="status"></p>
+  </form>
+  <p><a href="/admin">Staff sign-in</a></p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
