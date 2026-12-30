@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a58aff"/><stop offset=".52" stop-color="#59dcff"/><stop offset="1" stop-color="#a2ffd0"/></linearGradient></defs>
-<rect width="240" height="240" rx="54" fill="#090b16"/>
-<circle cx="120" cy="120" r="86" fill="none" stroke="url(#g)" stroke-width="5" opacity=".4"/>
-<path d="M72 82 120 52l48 30-18 17-30-18-30 18z" fill="url(#g)"/>
-<path d="M75 112c0-17 14-29 35-29h52v22h-50c-8 0-12 3-12 9s4 8 12 8h18c24 0 39 12 39 31s-15 32-40 32H77v-22h51c10 0 15-4 15-10s-5-10-15-10h-19c-21 0-34-12-34-31z" fill="url(#g)"/>
-<path d="m65 187 55 27 55-27" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+<title id="title">Sam Builds monogram</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d9a7"/><stop offset=".5" stop-color="#c7a86b"/><stop offset="1" stop-color="#8f7045"/></linearGradient>
+<radialGradient id="shade"><stop stop-color="#26251f"/><stop offset="1" stop-color="#0c0e0d"/></radialGradient>
+</defs>
+<rect width="240" height="240" rx="54" fill="url(#shade)"/>
+<circle cx="120" cy="120" r="91" fill="none" stroke="url(#gold)" stroke-opacity=".44" stroke-width="1.5"/>
+<circle cx="120" cy="120" r="82" fill="none" stroke="#eee3cc" stroke-opacity=".12"/>
+<path d="M155 81c-10-12-24-18-43-18-27 0-46 15-46 37 0 20 14 29 42 35l17 4c15 3 21 7 21 15 0 10-11 16-28 16-19 0-35-7-47-21l-17 17c14 18 37 28 63 28 31 0 52-16 52-42 0-20-12-31-40-37l-19-4c-16-3-21-7-21-14 0-8 9-14 23-14 15 0 27 5 36 14z" fill="url(#gold)"/>
+<path d="M179 55v15m-7-8h14" stroke="#f1d9a7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="59" cy="179" r="2" fill="#f1d9a7"/>
 </svg>
