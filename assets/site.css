@@ -42,7 +42,7 @@ h1 em{color:var(--accent);font-weight:400}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .project-card{display:flex;flex-direction:column;min-height:410px;border:1px solid var(--line);background:var(--surface);transition:border-color .25s ease,transform .25s ease}
 .project-card:hover{border-color:color-mix(in srgb,var(--accent),transparent 35%);transform:translateY(-4px)}
-.project-art{position:relative;display:grid;place-items:center;min-height:230px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,var(--accent-soft),transparent 63%),linear-gradient(140deg,#191c19,#111311)}
+.project-art{position:relative;display:grid;place-items:center;color:var(--accent);min-height:230px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,var(--accent-soft),transparent 63%),linear-gradient(140deg,#191c19,#111311)}
 .project-art:after{content:"";position:absolute;inset:16px;border:1px solid color-mix(in srgb,var(--accent),transparent 78%);pointer-events:none}
 .project-art svg{width:56%;height:70%;position:relative;z-index:1}
 .project-info{padding:24px 25px 25px}
