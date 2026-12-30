@@ -1,25 +1,49 @@
+<div align="center">
+
 # Sam Builds
 
-![Sam Builds logo](assets/sam-mark.svg)
+### Software Developer · Web Development · AI & Digital Solutions
 
-**Digital experiences, built with intention.**
+Thoughtful digital experiences, built with intention.
 
-A curated portfolio of five responsive website concepts by Sam.
+[Explore the portfolio](index.html) · [View my GitHub](https://github.com/Sam-Dev-studio) · [Discuss a project](https://github.com/Sam-Dev-studio/Sambuilds/issues)
 
-## Projects
-- [Atelier Dental](sites/atelier-dental.html) — healthcare concept
-- [Solstice House](sites/solstice-house.html) — boutique hospitality concept
-- [Northline Legal](sites/northline-legal.html) — professional services concept
-- [Ember & Oak](sites/ember-and-oak.html) — restaurant concept
-- [Arcform Digital](sites/arcform-digital.html) — technology studio concept
+</div>
 
-## Run locally
-Open `index.html` in a browser. No build tools or dependencies are required.
+---
 
-## GitHub Pages
-In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+## Selected work
 
-## Note
-These are self-initiated portfolio concepts. The names and businesses are fictional; no booking, payment, or backend functionality is represented.
+Five self-initiated website concepts exploring distinct visual directions and responsive front-end experiences.
 
-Built with HTML and CSS by Sam.
+| Concept | Direction | Preview |
+| --- | --- | --- |
+| **Atelier Dental** | Healthcare | [View concept](sites/atelier-dental.html) |
+| **Solstice House** | Boutique hospitality | [View concept](sites/solstice-house.html) |
+| **Northline Legal** | Professional services | [View concept](sites/northline-legal.html) |
+| **Ember & Oak** | Food and dining | [View concept](sites/ember-and-oak.html) |
+| **Arcform Digital** | Technology | [View concept](sites/arcform-digital.html) |
+
+These are portfolio concepts created to demonstrate design and front-end development. The businesses are fictional; the sites do not provide live booking, payment, or backend services.
+
+## Focus
+
+- Responsive web design and front-end development
+- AI and digital solutions
+- Clear, considered experiences for the people who use them
+
+## Tools
+
+**HTML** · **CSS** · **Responsive design**
+
+## Project inquiries
+
+Have an idea you’d like to discuss? [Open an issue](https://github.com/Sam-Dev-studio/Sambuilds/issues) with a short brief, your goals, and any timeline or requirements. Please avoid sharing private or sensitive information in a public issue.
+
+---
+
+<div align="center">
+
+*Building useful things, one project at a time.*
+
+</div>
