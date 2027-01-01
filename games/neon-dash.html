@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Dash · Sam Builds</title>
+<style>
+  :root { --bg:#05060f; --line:#3de6ff; --warn:#c04dff; --ink:#e8f7ff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    min-height:100vh; display:grid; place-items:center;
+    background:radial-gradient(circle at 20% 20%, #1c1147, var(--bg) 55%);
+    color:var(--ink); font:16px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .wrap { width:min(920px, 100% - 24px); }
+  h1 { font-size:clamp(1.4rem, 3vw, 2rem); letter-spacing:.08em; margin-bottom:8px; }
+  p.meta { opacity:.75; margin-bottom:16px; }
+  canvas {
+    width:100%; height:auto; display:block;
+    border:1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    border-radius:14px; background:#070a16;
+    box-shadow:0 0 40px #3de6ff22;
+  }
+  .bar {
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    margin-top:12px; font-size:.95rem;
+  }
+  button {
+    background:transparent; color:var(--line); border:1px solid var(--line);
+    padding:8px 14px; border-radius:8px; cursor:pointer; font:inherit;
+  }
+  button:hover { background:#3de6ff18; }
+  a { color:var(--line); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NEON DASH</h1>
+    <p class="meta">Tap / click / space to hop. Avoid the blocks. How far can you run?</p>
+    <canvas id="c" width="900" height="360" aria-label="Neon Dash game"></canvas>
+    <div class="bar">
+      <span id="score">score 0</span>
+      <span id="best">best 0</span>
+      <button type="button" id="restart">restart</button>
+      <a href="../index.html">← portfolio</a>
+    </div>
+  </div>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const bestEl = document.getElementById('best');
+  const restartBtn = document.getElementById('restart');
+
+  const G = 0.55;
+  const JUMP = -10.5;
+  const GROUND = canvas.height - 48;
+
+  let player, obstacles, frame, speed, score, best, alive, started;
+
+  function reset() {
+    player = { x: 90, y: GROUND - 28, w: 26, h: 28, vy: 0, onGround: true };
+    obstacles = [];
+    frame = 0;
+    speed = 5;
+    score = 0;
+    alive = true;
+    started = false;
+    best = Number(localStorage.getItem('neon-dash-best') || 0);
+    bestEl.textContent = 'best ' + best;
+    scoreEl.textContent = 'score 0';
+  }
+
+  function jump() {
+    if (!alive) { reset(); started = true; return; }
+    started = true;
+    if (player.onGround) {
+      player.vy = JUMP;
+      player.onGround = false;
+    }
+  }
+
+  function spawn() {
+    const h = 28 + Math.random() * 36;
+    obstacles.push({ x: canvas.width + 10, y: GROUND - h, w: 22 + Math.random() * 18, h });
+  }
+
+  function hit(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // grid floor
+    ctx.strokeStyle = '#3de6ff22';
+    ctx.beginPath();
+    for (let x = 0; x < canvas.width; x += 40) {
+      ctx.moveTo(x, GROUND);
+      ctx.lineTo(x - 30, canvas.height);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = '#3de6ff55';
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND);
+    ctx.lineTo(canvas.width, GROUND);
+    ctx.stroke();
+
+    if (started && alive) {
+      frame++;
+      speed = 5 + frame / 500;
+      if (frame % Math.max(35, 70 - Math.floor(frame / 80)) === 0) spawn();
+
+      player.vy += G;
+      player.y += player.vy;
+      if (player.y >= GROUND - player.h) {
+        player.y = GROUND - player.h;
+        player.vy = 0;
+        player.onGround = true;
+      }
+
+      for (const o of obstacles) o.x -= speed;
+      obstacles = obstacles.filter(o => o.x + o.w > 0);
+
+      for (const o of obstacles) {
+        if (hit(player, o)) {
+          alive = false;
+          if (score > best) {
+            best = score;
+            localStorage.setItem('neon-dash-best', String(best));
+            bestEl.textContent = 'best ' + best;
+          }
+        }
+      }
+
+      score = Math.floor(frame / 6);
+      scoreEl.textContent = 'score ' + score;
+    }
+
+    // player
+    ctx.fillStyle = '#3de6ff';
+    ctx.shadowColor = '#3de6ff';
+    ctx.shadowBlur = 12;
+    ctx.fillRect(player.x, player.y, player.w, player.h);
+    ctx.shadowBlur = 0;
+
+    // obstacles
+    ctx.fillStyle = '#c04dff';
+    for (const o of obstacles) {
+      ctx.shadowColor = '#c04dff';
+      ctx.shadowBlur = 10;
+      ctx.fillRect(o.x, o.y, o.w, o.h);
+    }
+    ctx.shadowBlur = 0;
+
+    if (!started) {
+      ctx.fillStyle = '#e8f7ffcc';
+      ctx.font = '18px ui-monospace, monospace';
+      ctx.fillText('press space / tap to start', 300, 160);
+    } else if (!alive) {
+      ctx.fillStyle = '#e8f7ff';
+      ctx.font = '22px ui-monospace, monospace';
+      ctx.fillText('game over — tap to retry', 280, 150);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      jump();
+    }
+  });
+  canvas.addEventListener('pointerdown', jump);
+  restartBtn.addEventListener('click', () => { reset(); started = true; });
+
+  reset();
+  tick();
+})();
+</script>
+</body>
+</html>
