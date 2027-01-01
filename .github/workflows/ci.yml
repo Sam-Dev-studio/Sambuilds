@@ -22,6 +22,24 @@ jobs:
           python-version: "3.x"
       - run: python -m unittest -v
         working-directory: software/tally
+  pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python -m unittest -v
+        working-directory: software/pulse
+  agentkit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python -m unittest -v
+        working-directory: software/agentkit
   frontdesk:
     runs-on: ubuntu-latest
     steps:
