@@ -2,77 +2,76 @@
 
 # Sam Builds
 
-### Software Developer · Systems · Games · AI & Digital Solutions
+### Useful software. Built carefully.
 
-Things that actually run — shells, tools, games, scaffolds, and agent workflows.
+Web experiences · Business tools · Developer utilities
 
-[Explore the live portfolio](https://sam-dev-studio.github.io/Sambuilds/) · [Play Neon Dash](https://sam-dev-studio.github.io/Sambuilds/games/neon-dash.html) · [Discuss a project](https://github.com/Sam-Dev-studio/Sambuilds/issues)
+[Portfolio](https://sam-dev-studio.github.io/Sambuilds/) · [Start a project](https://github.com/Sam-Dev-studio/Sambuilds/issues/new?template=project-inquiry.yml) · [GitHub profile](https://github.com/Sam-Dev-studio)
+
+[![CI](https://github.com/Sam-Dev-studio/Sambuilds/actions/workflows/ci.yml/badge.svg)](https://github.com/Sam-Dev-studio/Sambuilds/actions/workflows/ci.yml)
 
 </div>
 
 ---
 
-## Systems
-
-| Project | Type | Stack |
-| --- | --- | --- |
-| [**samsh**](software/samsh) | Unix-style shell from scratch | **C** |
-| [**pulse**](software/pulse) | Terminal systems status | Python |
-| [**forge**](software/forge) | Project scaffolder (cli / c / node) | Python |
-| [**frontdesk**](software/frontdesk) | Booking site with REST API + DB | Node.js, SQLite |
-| [**tally**](software/tally) | Offline expense tracker | Python, SQLite |
-
-Each has its own README and tests, run by [CI](.github/workflows/ci.yml).
-
-## AI
-
-| Project | Type | Stack |
-| --- | --- | --- |
-| [**agentkit**](software/agentkit) | Local skill runner for coding agents | Python |
-
-Skills: `grill-me` · `ship-check` · `debug-loop` · `api-design` · `game-feel`
-
-```bash
-python3 agentkit.py list
-python3 agentkit.py prompt grill-me "Ship a booking form"
-```
-
-## Games
-
-| Game | Type | Play |
-| --- | --- | --- |
-| [**Afterglow**](games/afterglow.html) | Two-mode browser game | [Play](https://sam-dev-studio.github.io/Sambuilds/games/afterglow.html) |
-| [**Neon Dash**](games/neon-dash.html) | Endless runner | [Play](https://sam-dev-studio.github.io/Sambuilds/games/neon-dash.html) |
-
 ## Web concepts
 
-| Concept | Direction | Preview |
+A collection of five self-directed website concepts exploring different business contexts. These are portfolio exercises, not commissioned client websites.
+
+| Concept | Industry | Preview |
 | --- | --- | --- |
-| **Atelier Dental** | Healthcare | [View](https://sam-dev-studio.github.io/Sambuilds/sites/atelier-dental.html) |
-| **Solstice House** | Boutique hospitality | [View](https://sam-dev-studio.github.io/Sambuilds/sites/solstice-house.html) |
-| **Northline Legal** | Professional services | [View](https://sam-dev-studio.github.io/Sambuilds/sites/northline-legal.html) |
-| **Ember & Oak** | Food and dining | [View](https://sam-dev-studio.github.io/Sambuilds/sites/ember-and-oak.html) |
-| **Arcform Digital** | Technology | [View](https://sam-dev-studio.github.io/Sambuilds/sites/arcform-digital.html) |
+| [Atelier Dental](sites/atelier-dental.html) | Healthcare | [Open](https://sam-dev-studio.github.io/Sambuilds/sites/atelier-dental.html) |
+| [Solstice House](sites/solstice-house.html) | Boutique hospitality | [Open](https://sam-dev-studio.github.io/Sambuilds/sites/solstice-house.html) |
+| [Northline Legal](sites/northline-legal.html) | Professional services | [Open](https://sam-dev-studio.github.io/Sambuilds/sites/northline-legal.html) |
+| [Ember & Oak](sites/ember-and-oak.html) | Food and dining | [Open](https://sam-dev-studio.github.io/Sambuilds/sites/ember-and-oak.html) |
+| [Arcform Digital](sites/arcform-digital.html) | Digital products | [Open](https://sam-dev-studio.github.io/Sambuilds/sites/arcform-digital.html) |
 
-## Focus
+## Business software prototype
 
-- Systems programming and command-line tools
-- Browser games and interactive experiences
-- Practical AI skill / agent workflows
-- Responsive web design and full-stack products
+### [frontdesk](software/frontdesk)
 
-## Tools
+A local booking-system prototype with a customer booking flow, staff view, REST API, and SQLite database.
 
-**C** · **Python** · **JavaScript** · **Node.js** · **SQLite** · **HTML** · **CSS** · **Git**
+- Node.js 22.13+; no third-party packages.
+- Validates booking requests and prevents double-booking at the database level.
+- Includes tests for important API behaviour.
+- Runs locally; it is not a production-hosted service. See its README for setup and deployment requirements.
+
+## Developer tools and systems projects
+
+| Project | Purpose | Stack |
+| --- | --- | --- |
+| [samsh](software/samsh) | Unix-style shell with pipelines, redirection, and background commands | C11 |
+| [agentkit](software/agentkit) | Offline Markdown skill runner for coding-agent workflows | Python |
+| [pulse](software/pulse) | Terminal system status: load, memory, uptime, process count | Python |
+| [forge](software/forge) | Project scaffolding for Python CLI, C tools, and Node projects | Python |
+| [tally](software/tally) | Offline terminal expense tracker backed by local SQLite | Python, SQLite |
+
+Each tool has its own README and tests.
+
+## Browser experiments
+
+- [Afterglow](games/afterglow.html) — two-mode browser game.
+- [Neon Dash](games/neon-dash.html) — endless runner.
+
+[Open the live portfolio](https://sam-dev-studio.github.io/Sambuilds/)
+
+## Quality checks
+
+GitHub Actions runs tests for all six software projects on pushes and pull requests. The workflow covers the C shell, four Python tools, and the Node.js booking prototype.
+
+[View the CI workflow](.github/workflows/ci.yml)
 
 ## Project inquiries
 
-[Open an issue](https://github.com/Sam-Dev-studio/Sambuilds/issues) with a short brief, goals, and timeline.
+Have a website, workflow, or software problem to solve? [Open a project inquiry](https://github.com/Sam-Dev-studio/Sambuilds/issues/new?template=project-inquiry.yml) with the desired outcome, key requirements, and timeline.
+
+Project inquiries are public. Do not include credentials, customer records, or confidential business information.
 
 ---
 
 <div align="center">
 
-*Build it. Test it. Ship it.*
+*Understand the problem. Build the right thing.*
 
 </div>
