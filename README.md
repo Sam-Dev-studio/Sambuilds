@@ -51,10 +51,13 @@ Each tool has its own README and tests.
 
 ## Browser experiments
 
+- [Royal Chess](games/chess.html) — chess against a computer opponent. [Play](https://sam-dev-studio.github.io/Sambuilds/games/chess.html)
+- [Star Siege](games/siege.html) — space shooter with boss waves. [Play](https://sam-dev-studio.github.io/Sambuilds/games/siege.html)
+- [Citadel Defence](games/citadel.html) — tower defence over twenty waves. [Play](https://sam-dev-studio.github.io/Sambuilds/games/citadel.html)
 - [Afterglow](games/afterglow.html) — two-mode browser game.
 - [Neon Dash](games/neon-dash.html) — endless runner.
 
-[Open the live portfolio](https://sam-dev-studio.github.io/Sambuilds/)
+[All games](https://sam-dev-studio.github.io/Sambuilds/games/) · [Open the live portfolio](https://sam-dev-studio.github.io/Sambuilds/) · [Photo credits](CREDITS.md)
 
 ## Quality checks
 
